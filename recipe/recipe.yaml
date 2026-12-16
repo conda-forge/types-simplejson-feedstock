@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "4.3.0.20261112"
+  version: "4.3.0.20261216"
 
 package:
   name: types-simplejson
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/t/types-simplejson/types_simplejson-${{ version }}.tar.gz
-  sha256: 33cf64539eaa674b1bd37be591c44b3b583ad5340d46d3b85632850bd76d4d16
+  sha256: 9aeb356a9e471ad63b1ead3ddeef0ec006c7bfff29222dba18cb752ad411b0d8
 
 build:
   number: 0
