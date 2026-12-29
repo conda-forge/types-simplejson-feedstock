@@ -3,11 +3,13 @@ About types-simplejson-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/types-simplejson-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/python/typeshed
+Home: https://pypi.org/project/types-simplejson
 
 Package license: Apache-2.0 AND MIT
 
 Summary: Typing stubs for simplejson
+
+Development: https://github.com/python/typeshed/tree/main/stubs/simplejson
 
 Current build status
 ====================
