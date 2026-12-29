@@ -9,34 +9,39 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/types-simplejson/types_simplejson-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/t/types-simplejson/types_simplejson-${{ version }}.tar.gz
   sha256: 00b719c884a9bb33d0b76e392f6308368dcdd6d9dffbe68d1ed86102e6264374
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
+    - setuptools >=82.0.1
   run:
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - simplejson-stubs/__init__.pyi
+        - simplejson-stubs/*.{pyi,typed,toml}
+        - types_simplejson-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-simplejson
+  repository: https://github.com/python/typeshed/tree/main/stubs/simplejson
   summary: Typing stubs for simplejson
   license: Apache-2.0 AND MIT
   license_file: LICENSE
